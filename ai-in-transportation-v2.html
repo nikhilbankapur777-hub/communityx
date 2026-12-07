@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Transportation</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Palette: Midnight and Amber (navy = asphalt, amber = road marking) */
+:root{--base:#0B1020;--raised:#151C33;--hair:#27304F;--paper:#F4F1EA;--rule:#E6DFCB;--amber:#F5A524;--amber-dark:#8F5200;--body-dark:#C8C7C3;--muted:#B9C0D4;--caption:#8791AD;--grey:#6B769B;--cream-body:#4A5270}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--base);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:4px solid var(--amber);outline-offset:6px}
+.cream :focus-visible,.field :focus-visible{outline-color:var(--base)}
+#stage{position:absolute;transform-origin:0 0;font-family:Inter,Arial,sans-serif;overflow:hidden}
+.slide{position:absolute;inset:0;padding:128px 128px 160px;display:flex;flex-direction:column;background:var(--base);color:var(--paper);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.slide.on{opacity:1;visibility:visible}
+.cream{background:var(--paper);color:var(--base)}
+.field{background:var(--amber);color:var(--base)}
+h1,h2,h3,.eyebrow,.hero{font-family:'Space Grotesk','Inter',Arial,sans-serif;letter-spacing:-.02em}
+h2{font-size:72px;line-height:1.05;font-weight:700;max-width:1400px}
+.eyebrow{font-weight:700;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:32px}
+.cream .eyebrow{color:var(--amber-dark)}.field .eyebrow{color:var(--base)}
+.foot{position:absolute;left:128px;bottom:64px;font-size:24px;color:var(--caption)}
+.cream .foot{color:var(--cream-body)}
+.hero{font-weight:700;line-height:.9}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.on .rise{animation:rise .6s ease-out both}.on .d1{animation-delay:.15s}.on .d2{animation-delay:.3s}.on .d3{animation-delay:.45s}
+
+/* 1 title */
+.s1 .eyebrow{margin-bottom:auto}
+.s1 h1{font-size:150px;line-height:1;font-weight:700;max-width:1250px}
+.s1 p{font-size:36px;color:var(--muted);margin-top:36px;max-width:900px;line-height:1.4}
+.s1 .ai{position:absolute;right:-60px;bottom:-110px;font-size:640px;color:var(--amber);letter-spacing:-.05em;line-height:.8}
+/* 2 intro */
+.s2 .row{display:flex;align-items:flex-end;gap:96px;flex:1}
+.s2 .hero{font-size:340px;min-width:980px;color:var(--base)}
+.s2 .big{font-size:44px;line-height:1.25;font-weight:600;max-width:600px}
+.s2 .ctx{font-size:32px;line-height:1.45;color:var(--cream-body);margin-top:28px;max-width:600px}
+/* 3 role */
+.s3 .nodes{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;margin-top:64px}
+.node .n{display:block;font-family:'Space Grotesk';font-weight:700;font-size:112px;line-height:1;color:var(--grey);transition:color .25s}
+.node .l{display:block;font-family:'Space Grotesk';font-weight:700;font-size:60px;margin-top:12px;color:var(--grey);transition:color .25s}
+.node.on .n{color:var(--amber)}.node.on .l{color:var(--paper)}
+.arr{font-size:64px;color:var(--hair);padding:0 24px}
+.s3 .detail{margin-top:auto;border-top:2px solid var(--hair);padding-top:40px}
+.s3 .detail p{font-size:44px;line-height:1.3;color:var(--paper);max-width:1300px}
+.exrow{display:flex;gap:64px;margin-top:36px;font-size:32px;color:var(--muted)}
+/* 4 applications */
+.split{display:flex;gap:128px;flex:1;margin-top:48px}
+.s4 .list{display:flex;flex-direction:column;justify-content:space-between;width:760px}
+.s4 .list button{font-family:'Space Grotesk';font-weight:700;font-size:76px;line-height:1.1;color:var(--grey);transition:color .25s}
+.s4 .list button.on{color:var(--amber)}
+.s4 .info{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.s4 .info p{font-size:40px;line-height:1.35;color:var(--body-dark)}
+.s4 .ex div{font-size:32px;color:var(--muted);padding:20px 0;border-top:2px solid var(--hair)}
+/* 5 approaches */
+.s5 .hdr,.s5 .r{display:grid;grid-template-columns:440px 440px 1fr;gap:48px;align-items:center}
+.s5 .hdr{margin-top:36px;padding-bottom:14px;font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--amber-dark)}
+.s5 .r{width:100%;padding:20px 0;border-top:2px solid var(--rule)}
+.s5 .m{font-family:'Space Grotesk';font-weight:700;font-size:48px;line-height:1.05}
+.s5 .b{font-size:32px;color:var(--cream-body);line-height:1.3}
+.s5 .x{font-size:32px;line-height:1.3}.s5 .x .t{display:none;font-weight:600}.s5 .x .h{font-size:28px;color:var(--amber-dark)}
+.s5 .r.open .t{display:inline}.s5 .r.open .h{display:none}
+/* 6 security */
+.s6{flex-direction:row;padding:0}
+.half{flex:1;padding:128px 96px 100px 128px;display:flex;flex-direction:column}
+.half.r2{background:var(--paper);color:var(--base);padding:128px 128px 100px 96px}
+.half h2{font-size:96px;margin-bottom:36px}
+.half .eyebrow.sp{visibility:hidden}.half.r2 .eyebrow{color:var(--amber-dark)}
+.pr{display:block;width:100%;height:112px;border-top:2px solid var(--hair);padding-top:14px;transition:color .25s}
+.r2 .pr{border-color:var(--rule)}
+.pr b{display:block;font-family:'Space Grotesk';font-size:40px;line-height:1.15;color:var(--paper)}
+.pr span{display:block;font-size:28px;color:var(--muted);margin-top:4px}
+.r2 .pr b{color:var(--base)}.r2 .pr span{color:var(--cream-body)}
+.pr.on b{color:var(--amber)}.r2 .pr.on b{color:var(--amber-dark)}
+.pr:not(.on){opacity:.6}
+/* 7 practices */
+.s7 .split{margin-top:32px;gap:96px}
+.s7 .chk{display:flex;flex-direction:column;width:1060px;justify-content:space-between}
+.crow{display:flex;gap:32px;align-items:center;height:104px;border-top:2px solid var(--hair)}
+.box{flex:none;width:56px;height:56px;border:3px solid var(--grey);border-radius:6px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--base);transition:.2s}
+.crow.on .box{background:var(--amber);border-color:var(--amber)}
+.crow b{display:block;font-family:'Space Grotesk';font-size:40px;line-height:1.15}
+.crow span{display:block;font-size:28px;color:var(--muted);margin-top:2px}
+.s7 .side{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.s7 .hero{font-size:300px;color:var(--amber)}
+.s7 .cap{font-size:36px;color:var(--muted);margin-top:16px;line-height:1.3}
+/* 8 future */
+.s8{padding-bottom:110px}
+.s8 .st{font-family:'Space Grotesk';font-weight:700;font-size:120px;line-height:1.05;letter-spacing:-.025em}
+.s8 .da{color:var(--amber-dark)}
+.rail{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid rgba(11,16,32,.25)}
+.rail button{padding:0 32px 0 0}
+.rail button:before{content:"";display:block;width:30px;height:30px;border-radius:50%;margin:-16px 0 18px;border:4px solid var(--base);background:var(--amber);transition:.2s}
+.rail button.on:before{background:var(--base)}
+.rail b{display:block;font-family:'Space Grotesk';font-size:40px}
+.rail span{font-size:28px}
+.s8 .dt{font-size:36px;line-height:1.35;max-width:1400px;margin-top:28px;min-height:100px}
+
+/* nav */
+#nav{position:fixed;bottom:12px;right:12px;display:flex;gap:6px;align-items:center;background:rgba(11,16,32,.88);border:1px solid var(--hair);border-radius:999px;padding:6px 8px;z-index:9;font:13px Inter,Arial,sans-serif;color:var(--muted)}
+#nav button{width:34px;height:34px;border-radius:50%;text-align:center;color:var(--paper);font-size:18px}
+#nav button:disabled{opacity:.3;cursor:default}
+#nav :focus-visible{outline-color:var(--amber)}
+#ct{min-width:42px;text-align:center}
+#nt{position:fixed;left:0;right:0;bottom:0;background:var(--raised);color:var(--body-dark);padding:14px 120px 14px 20px;font:15px/1.45 Inter,Arial,sans-serif;display:none;z-index:8}
+#nt.on{display:block}
+
+/* portrait / phone layout */
+body.p .slide{padding:96px 72px 120px}
+body.p .foot{left:72px;bottom:48px}
+body.p h2{font-size:64px}
+body.p .s1 h1{font-size:112px}body.p .s1 .ai{top:150px;bottom:auto;right:-40px;font-size:600px}
+body.p .s2 .row{flex-direction:column;align-items:flex-start;gap:36px}body.p .s2 .hero{font-size:290px;min-width:0}
+body.p .s3 .nodes{grid-template-columns:1fr 1fr;row-gap:48px}body.p .arr{display:none}
+body.p .exrow{flex-direction:column;gap:12px}
+body.p .split{flex-direction:column;gap:48px}
+body.p .s4 .list{width:auto;gap:12px}body.p .s4 .list button{font-size:64px}
+body.p .s5 .hdr{display:none}
+body.p .s5 .r{grid-template-columns:1fr;gap:8px}
+body.p .s6{flex-direction:column}body.p .half,body.p .half.r2{padding:72px;flex:1}
+body.p .half h2{font-size:72px;margin-bottom:20px}body.p .half .eyebrow{margin-bottom:20px}body.p .half .eyebrow.sp{display:none}
+body.p .s7 .chk{width:auto}body.p .s7 .side{flex-direction:row;align-items:flex-end;gap:32px}body.p .s7 .hero{font-size:220px}
+body.p .s8 .st{font-size:88px}body.p .rail b{font-size:34px}body.p .rail span{font-size:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide s1" aria-label="Title">
+  <div class="eyebrow">Transport technology briefing</div>
+  <h1 class="rise">AI in Transportation</h1>
+  <p class="rise d1">How machines learn to move people and goods safely and efficiently.</p>
+  <div class="ai rise d2" aria-hidden="true">AI</div>
+  <div class="foot">Use the arrow keys, swipe, or the buttons to move through the deck.</div>
+</section>
+
+<section class="slide cream s2" aria-label="Introduction">
+  <div class="eyebrow">Introduction</div>
+  <h2>Roads are where AI matters most</h2>
+  <div class="row">
+    <div class="hero" id="cnt">1.19M</div>
+    <div class="cap"><p class="big">people die on the world’s roads every year.</p>
+    <p class="ctx">Cameras, sensors, and models can warn, assist, and plan before a crash happens. That is the job of AI in transport.</p></div>
+  </div>
+  <div class="foot">Source: WHO, Global status report on road safety 2023.</div>
+</section>
+
+<section class="slide s3" aria-label="Role of AI">
+  <div class="eyebrow">Role of AI</div>
+  <h2>AI closes the loop from sensing to acting</h2>
+  <div class="nodes" id="nodes"></div>
+  <div class="detail"><p id="rd"></p><div class="exrow" id="rx"></div></div>
+</section>
+
+<section class="slide s4" aria-label="Applications">
+  <div class="eyebrow">Applications</div>
+  <h2>Five places AI already works</h2>
+  <div class="split">
+    <div class="list" id="alist"></div>
+    <div class="info"><p id="ad"></p><div class="ex" id="ax"></div></div>
+  </div>
+</section>
+
+<section class="slide cream s5" aria-label="AI approaches">
+  <div class="eyebrow">AI approaches</div>
+  <h2>Each problem needs its own method</h2>
+  <div class="hdr"><span>Method</span><span>Best for</span><span>Transport example</span></div>
+  <div id="rows"></div>
+</section>
+
+<section class="slide s6" aria-label="Security and privacy">
+  <div class="half">
+    <div class="eyebrow">Security and privacy</div>
+    <h2>Threats</h2>
+    <div id="thr"></div>
+  </div>
+  <div class="half r2">
+    <div class="eyebrow sp">.</div>
+    <h2>Defenses</h2>
+    <div id="def"></div>
+  </div>
+</section>
+
+<section class="slide s7" aria-label="Best practices">
+  <div class="eyebrow">Best practices</div>
+  <h2>Six checks before AI carries passengers</h2>
+  <div class="split">
+    <div class="chk" id="chk"></div>
+    <div class="side"><div class="hero" id="sc">0/6</div><div class="cap" id="sx">Select each check once your team has reviewed it.</div></div>
+  </div>
+</section>
+
+<section class="slide field s8" aria-label="Future directions">
+  <div class="eyebrow">Future directions</div>
+  <div class="st"><span class="da">Start small.</span><br>Test in the open.<br>Scale what is safe.</div>
+  <div class="rail" id="rail"></div>
+  <p class="dt" id="fd"></p>
+</section>
+
+</div>
+
+<div id="nt" aria-live="polite"></div>
+<div id="nav">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <span id="ct"></span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+  <button id="nb" aria-label="Toggle speaker notes" style="font-size:13px">N</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.slide');
+const NOTES=[
+"Open with the promise: AI is already moving people and goods. Press the arrow keys to move on.",
+"Start with the human cost. About 1.19 million road deaths a year is the strongest reason to take AI in transport seriously.",
+"Walk the loop: sense, predict, decide, act. Click each step to show what it does and an example.",
+"Pick two or three areas to dwell on. Click each one to show what is live today.",
+"Different problems need different methods. Click a row to reveal a transport example.",
+"Every defense answers a specific threat. Hover or click a pair to match them up.",
+"This is a review checklist. Tick items live in the room; the counter shows readiness.",
+"Close on the action: start small, test in the open, scale what is safe. Click the horizons to show what comes next."];
+let cur=0;
+function fit(){const p=innerWidth<innerHeight*.9,W=p?1080:1920,H=p?1920:1080,s=Math.min(innerWidth/W,innerHeight/H);
+ document.body.classList.toggle('p',p);
+ stage.style.cssText=`width:${W}px;height:${H}px;transform:scale(${s});left:${(innerWidth-W*s)/2}px;top:${(innerHeight-H*s)/2}px`}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.inert=i!==cur});
+ $('#ct').textContent=(cur+1)+' / '+slides.length;$('#prev').disabled=!cur;$('#next').disabled=cur===slides.length-1;
+ $('#nt').textContent=NOTES[cur];history.replaceState(null,'','#'+(cur+1));
+ if(cur===1)count()}
+function count(){const el=$('#cnt');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent='1.19M';return}
+ const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=(1.19*e).toFixed(2)+'M';if(k<1)requestAnimationFrame(f)})(t0)}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#nb').onclick=()=>$('#nt').classList.toggle('on');
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='n'||e.key==='N')$('#nt').classList.toggle('on')});
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(cur+(d<0?1:-1))});
+addEventListener('resize',fit);
+
+/* 3 role */
+const ROLE=[["Sense","Cameras, lidar, radar, GPS, and road sensors collect raw data about vehicles, people, and conditions.",["Object detection","Sensor fusion","Traffic counting"]],
+["Predict","Models forecast what happens next: traffic flow, arrival times, pedestrian paths, equipment failure.",["Demand forecasting","Trajectory prediction","Delay prediction"]],
+["Decide","Systems choose the best action under limits of safety, cost, and time.",["Route planning","Signal timing","Fleet dispatch"]],
+["Act","Decisions reach the world: a vehicle brakes, a signal changes, a driver gets a new route.",["Vehicle control","Adaptive signals","Rider alerts"]]];
+const nodes=$('#nodes');
+ROLE.forEach((r,i)=>{if(i){const a=document.createElement('span');a.className='arr';a.textContent='\u2192';a.setAttribute('aria-hidden','true');nodes.append(a)}
+ const b=document.createElement('button');b.className='node';b.innerHTML=`<span class="n">${i+1}</span><span class="l">${r[0]}</span>`;
+ b.onclick=()=>{$$('.node').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#rd').textContent=r[1];$('#rx').innerHTML=r[2].map(x=>`<span>${x}</span>`).join('')};nodes.append(b)});
+$('.node').click();
+
+/* 4 applications */
+const APP=[["Autonomous vehicles","Self-driving systems perceive the road, plan a path, and control the vehicle. Most run in limited areas such as robotaxi zones, shuttles, and mines.",["Driver assistance: lane keeping, emergency braking","Robotaxis and shuttles","Autonomous trucks on fixed routes"]],
+["Traffic management","Adaptive signals and city dashboards use live data to cut waiting time and spot incidents fast.",["Adaptive traffic lights","Incident detection from video","Congestion analysis"]],
+["Predictive maintenance","Sensors on trains, planes, and buses flag parts likely to fail so repairs happen before breakdowns.",["Rail track and wheel monitoring","Aircraft engine health","Fleet servicing schedules"]],
+["Logistics and routing","Optimization models plan delivery routes, load packing, and warehouse flow.",["Last-mile route planning","Port and container scheduling","Arrival-time prediction"]],
+["Public transit","Operators forecast demand, adjust schedules, and give riders accurate arrival and crowding information.",["Ridership forecasting","Real-time arrival predictions","Accessible trip planning"]]];
+APP.forEach(a=>{const b=document.createElement('button');b.textContent=a[0];
+ b.onclick=()=>{$$('#alist button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ad').textContent=a[1];$('#ax').innerHTML=a[2].map(x=>`<div>${x}</div>`).join('')};$('#alist').append(b)});
+$('#alist button').click();
+
+/* 5 approaches */
+const AI=[["Machine learning","Predicting from past data","Forecast bus ridership or spot rail parts about to fail."],
+["Computer vision","Recognizing what a camera sees","Detect pedestrians, read signs, and find lane markings."],
+["Reinforcement learning","Learning by trial and reward","Tune signal timing in simulation to cut waiting."],
+["Optimization","Finding the best plan","Plan delivery routes that meet every time window."],
+["Generative AI","Summarizing and answering","Summarize incident reports and answer rider questions."]];
+AI.forEach(a=>{const r=document.createElement('button');r.className='r';
+ r.innerHTML=`<span class="m">${a[0]}</span><span class="b">${a[1]}</span><span class="x"><span class="h">Select to see an example</span><span class="t">${a[2]}</span></span>`;
+ r.onclick=()=>r.classList.toggle('open');$('#rows').append(r)});
+
+/* 6 security */
+const PAIRS=[["Fooled cameras","Stickers or glare change what a model sees.","Adversarial testing","Test on tricked inputs and varied data."],
+["Poisoned data","Bad training data teaches wrong behavior.","Verified data pipelines","Sign datasets and watch for drift."],
+["Hacked vehicle networks","Remote access can reach vehicle controls.","Segmented networks","Authenticate access and ship secure updates."],
+["Fake GPS signals","Spoofed sensors send vehicles off course.","Sensor redundancy","Cross-check GPS, lidar, radar, and cameras."],
+["Location tracking","Trip histories reveal homes and habits.","Data minimization","Collect less, anonymize, set retention limits."]];
+function setPair(i){$$('.pr').forEach(p=>p.classList.toggle('on',+p.dataset.i===i))}
+PAIRS.forEach((p,i)=>[['#thr',0],['#def',2]].forEach(([id,o])=>{const b=document.createElement('button');b.className='pr';b.dataset.i=i;
+ b.innerHTML=`<b>${p[o]}</b><span>${p[o+1]}</span>`;b.onclick=b.onmouseenter=b.onfocus=()=>setPair(i);$(id).append(b)}));
+setPair(0);
+
+/* 7 practices */
+const BP=[["Set safety goals first","Write measurable targets before choosing a model."],["Train on real conditions","Night, rain, rural roads, many regions and people."],
+["Test in stages","Simulation, closed track, then limited road trials."],["Keep a human in charge","Give operators a clear way to take over."],
+["Monitor after launch","Track drift and retrain when conditions change."],["Document everything","Record data, limits, and decisions; follow local safety and privacy law."]];
+BP.forEach(c=>{const b=document.createElement('button');b.className='crow';b.setAttribute('role','checkbox');b.setAttribute('aria-checked','false');
+ b.innerHTML=`<span class="box"></span><span><b>${c[0]}</b><span>${c[1]}</span></span>`;
+ b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-checked',on);b.querySelector('.box').textContent=on?'\u2713':'';
+  const n=$$('.crow.on').length;$('#sc').textContent=n+'/'+BP.length;$('#sx').textContent=n===BP.length?'Ready for a limited pilot.':n+' of '+BP.length+' reviewed.'};$('#chk').append(b)});
+
+/* 8 future */
+const FUT=[["Now","Today","Driver assistance is standard in new cars, and adaptive signals and predictive maintenance run in many cities and fleets."],
+["Next","The next few years","Highway trucking between hubs, vehicles that talk to roads and each other, and digital twins that test city changes first."],
+["Beyond","Longer term","Mixed fleets of autonomous and human-driven vehicles, and trips planned as one service across bus, rail, bike, and car."]];
+FUT.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<b>${f[0]}</b><span>${f[1]}</span>`;
+ b.onclick=()=>{$$('#rail button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#fd').textContent=f[2]};$('#rail').append(b)});
+$('#rail button').click();
+
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
