@@ -3,304 +3,738 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI in Transportation</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>AI in Transportation · Research Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Palette: Midnight and Amber (navy = asphalt, amber = road marking) */
-:root{--base:#0B1020;--raised:#151C33;--hair:#27304F;--paper:#F4F1EA;--rule:#E6DFCB;--amber:#F5A524;--amber-dark:#8F5200;--body-dark:#C8C7C3;--muted:#B9C0D4;--caption:#8791AD;--grey:#6B769B;--cream-body:#4A5270}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--base);overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-:focus-visible{outline:4px solid var(--amber);outline-offset:6px}
-.cream :focus-visible,.field :focus-visible{outline-color:var(--base)}
-#stage{position:absolute;transform-origin:0 0;font-family:Inter,Arial,sans-serif;overflow:hidden}
-.slide{position:absolute;inset:0;padding:128px 128px 160px;display:flex;flex-direction:column;background:var(--base);color:var(--paper);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
-.slide.on{opacity:1;visibility:visible}
-.cream{background:var(--paper);color:var(--base)}
-.field{background:var(--amber);color:var(--base)}
-h1,h2,h3,.eyebrow,.hero{font-family:'Space Grotesk','Inter',Arial,sans-serif;letter-spacing:-.02em}
-h2{font-size:72px;line-height:1.05;font-weight:700;max-width:1400px}
-.eyebrow{font-weight:700;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:32px}
-.cream .eyebrow{color:var(--amber-dark)}.field .eyebrow{color:var(--base)}
-.foot{position:absolute;left:128px;bottom:64px;font-size:24px;color:var(--caption)}
-.cream .foot{color:var(--cream-body)}
-.hero{font-weight:700;line-height:.9}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.on .rise{animation:rise .6s ease-out both}.on .d1{animation-delay:.15s}.on .d2{animation-delay:.3s}.on .d3{animation-delay:.45s}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fafaf9;font-family:Inter,system-ui,sans-serif;color:#292524;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#fafaf9;
+  --surface:#ffffff;
+  --surface-2:#f5f5f4;
+  --border:#e7e5e4;
+  --border-light:#d6d3d1;
+  --accent:#c2410c;
+  --accent-dim:#9a3412;
+  --accent-light:#ffedd5;
+  --text:#292524;
+  --text-2:#57534e;
+  --text-3:#a8a29e;
+  --cyan:#0f766e;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
 
-/* 1 title */
-.s1 .eyebrow{margin-bottom:auto}
-.s1 h1{font-size:150px;line-height:1;font-weight:700;max-width:1250px}
-.s1 p{font-size:36px;color:var(--muted);margin-top:36px;max-width:900px;line-height:1.4}
-.s1 .ai{position:absolute;right:-60px;bottom:-110px;font-size:640px;color:var(--amber);letter-spacing:-.05em;line-height:.8}
-/* 2 intro */
-.s2 .row{display:flex;align-items:flex-end;gap:96px;flex:1}
-.s2 .hero{font-size:340px;min-width:980px;color:var(--base)}
-.s2 .big{font-size:44px;line-height:1.25;font-weight:600;max-width:600px}
-.s2 .ctx{font-size:32px;line-height:1.45;color:var(--cream-body);margin-top:28px;max-width:600px}
-/* 3 role */
-.s3 .nodes{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;margin-top:64px}
-.node .n{display:block;font-family:'Space Grotesk';font-weight:700;font-size:112px;line-height:1;color:var(--grey);transition:color .25s}
-.node .l{display:block;font-family:'Space Grotesk';font-weight:700;font-size:60px;margin-top:12px;color:var(--grey);transition:color .25s}
-.node.on .n{color:var(--amber)}.node.on .l{color:var(--paper)}
-.arr{font-size:64px;color:var(--hair);padding:0 24px}
-.s3 .detail{margin-top:auto;border-top:2px solid var(--hair);padding-top:40px}
-.s3 .detail p{font-size:44px;line-height:1.3;color:var(--paper);max-width:1300px}
-.exrow{display:flex;gap:64px;margin-top:36px;font-size:32px;color:var(--muted)}
-/* 4 applications */
-.split{display:flex;gap:128px;flex:1;margin-top:48px}
-.s4 .list{display:flex;flex-direction:column;justify-content:space-between;width:760px}
-.s4 .list button{font-family:'Space Grotesk';font-weight:700;font-size:76px;line-height:1.1;color:var(--grey);transition:color .25s}
-.s4 .list button.on{color:var(--amber)}
-.s4 .info{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.s4 .info p{font-size:40px;line-height:1.35;color:var(--body-dark)}
-.s4 .ex div{font-size:32px;color:var(--muted);padding:20px 0;border-top:2px solid var(--hair)}
-/* 5 approaches */
-.s5 .hdr,.s5 .r{display:grid;grid-template-columns:440px 440px 1fr;gap:48px;align-items:center}
-.s5 .hdr{margin-top:36px;padding-bottom:14px;font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--amber-dark)}
-.s5 .r{width:100%;padding:20px 0;border-top:2px solid var(--rule)}
-.s5 .m{font-family:'Space Grotesk';font-weight:700;font-size:48px;line-height:1.05}
-.s5 .b{font-size:32px;color:var(--cream-body);line-height:1.3}
-.s5 .x{font-size:32px;line-height:1.3}.s5 .x .t{display:none;font-weight:600}.s5 .x .h{font-size:28px;color:var(--amber-dark)}
-.s5 .r.open .t{display:inline}.s5 .r.open .h{display:none}
-/* 6 security */
-.s6{flex-direction:row;padding:0}
-.half{flex:1;padding:128px 96px 100px 128px;display:flex;flex-direction:column}
-.half.r2{background:var(--paper);color:var(--base);padding:128px 128px 100px 96px}
-.half h2{font-size:96px;margin-bottom:36px}
-.half .eyebrow.sp{visibility:hidden}.half.r2 .eyebrow{color:var(--amber-dark)}
-.pr{display:block;width:100%;height:112px;border-top:2px solid var(--hair);padding-top:14px;transition:color .25s}
-.r2 .pr{border-color:var(--rule)}
-.pr b{display:block;font-family:'Space Grotesk';font-size:40px;line-height:1.15;color:var(--paper)}
-.pr span{display:block;font-size:28px;color:var(--muted);margin-top:4px}
-.r2 .pr b{color:var(--base)}.r2 .pr span{color:var(--cream-body)}
-.pr.on b{color:var(--amber)}.r2 .pr.on b{color:var(--amber-dark)}
-.pr:not(.on){opacity:.6}
-/* 7 practices */
-.s7 .split{margin-top:32px;gap:96px}
-.s7 .chk{display:flex;flex-direction:column;width:1060px;justify-content:space-between}
-.crow{display:flex;gap:32px;align-items:center;height:104px;border-top:2px solid var(--hair)}
-.box{flex:none;width:56px;height:56px;border:3px solid var(--grey);border-radius:6px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--base);transition:.2s}
-.crow.on .box{background:var(--amber);border-color:var(--amber)}
-.crow b{display:block;font-family:'Space Grotesk';font-size:40px;line-height:1.15}
-.crow span{display:block;font-size:28px;color:var(--muted);margin-top:2px}
-.s7 .side{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
-.s7 .hero{font-size:300px;color:var(--amber)}
-.s7 .cap{font-size:36px;color:var(--muted);margin-top:16px;line-height:1.3}
-/* 8 future */
-.s8{padding-bottom:110px}
-.s8 .st{font-family:'Space Grotesk';font-weight:700;font-size:120px;line-height:1.05;letter-spacing:-.025em}
-.s8 .da{color:var(--amber-dark)}
-.rail{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid rgba(11,16,32,.25)}
-.rail button{padding:0 32px 0 0}
-.rail button:before{content:"";display:block;width:30px;height:30px;border-radius:50%;margin:-16px 0 18px;border:4px solid var(--base);background:var(--amber);transition:.2s}
-.rail button.on:before{background:var(--base)}
-.rail b{display:block;font-family:'Space Grotesk';font-size:40px}
-.rail span{font-size:28px}
-.s8 .dt{font-size:36px;line-height:1.35;max-width:1400px;margin-top:28px;min-height:100px}
+/* canvas */
+#bg{position:fixed;inset:0;z-index:0;opacity:.4;pointer-events:none}
 
-/* nav */
-#nav{position:fixed;bottom:12px;right:12px;display:flex;gap:6px;align-items:center;background:rgba(11,16,32,.88);border:1px solid var(--hair);border-radius:999px;padding:6px 8px;z-index:9;font:13px Inter,Arial,sans-serif;color:var(--muted)}
-#nav button{width:34px;height:34px;border-radius:50%;text-align:center;color:var(--paper);font-size:18px}
-#nav button:disabled{opacity:.3;cursor:default}
-#nav :focus-visible{outline-color:var(--amber)}
-#ct{min-width:42px;text-align:center}
-#nt{position:fixed;left:0;right:0;bottom:0;background:var(--raised);color:var(--body-dark);padding:14px 120px 14px 20px;font:15px/1.45 Inter,Arial,sans-serif;display:none;z-index:8}
-#nt.on{display:block}
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:100}
+header .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:-.01em;color:var(--text)}
+header .brand .mark{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#c2410c,#fb923c);display:grid;place-items:center;font-family:var(--sans);font-size:11px;font-weight:700;color:#fff;letter-spacing:0}
+header .meta{display:flex;gap:28px;font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.04em}
+header .meta span{display:flex;align-items:center;gap:6px}
+header .meta .live{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(15,118,110,.4);animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* portrait / phone layout */
-body.p .slide{padding:96px 72px 120px}
-body.p .foot{left:72px;bottom:48px}
-body.p h2{font-size:64px}
-body.p .s1 h1{font-size:112px}body.p .s1 .ai{top:150px;bottom:auto;right:-40px;font-size:600px}
-body.p .s2 .row{flex-direction:column;align-items:flex-start;gap:36px}body.p .s2 .hero{font-size:290px;min-width:0}
-body.p .s3 .nodes{grid-template-columns:1fr 1fr;row-gap:48px}body.p .arr{display:none}
-body.p .exrow{flex-direction:column;gap:12px}
-body.p .split{flex-direction:column;gap:48px}
-body.p .s4 .list{width:auto;gap:12px}body.p .s4 .list button{font-size:64px}
-body.p .s5 .hdr{display:none}
-body.p .s5 .r{grid-template-columns:1fr;gap:8px}
-body.p .s6{flex-direction:column}body.p .half,body.p .half.r2{padding:72px;flex:1}
-body.p .half h2{font-size:72px;margin-bottom:20px}body.p .half .eyebrow{margin-bottom:20px}body.p .half .eyebrow.sp{display:none}
-body.p .s7 .chk{width:auto}body.p .s7 .side{flex-direction:row;align-items:flex-end;gap:32px}body.p .s7 .hero{font-size:220px}
-body.p .s8 .st{font-size:88px}body.p .rail b{font-size:34px}body.p .rail span{font-size:24px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* layout */
+#wrap{position:relative;z-index:10;height:100%;padding-top:56px;display:grid;grid-template-columns:220px 1fr;overflow:hidden}
+
+/* left index */
+nav{background:rgba(255,255,255,.75);border-right:1px solid var(--border);padding:32px 0;overflow-y:auto}
+nav .label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);padding:0 24px;margin-bottom:14px;font-weight:500}
+nav .label + .label{margin-top:28px}
+nav a{display:flex;align-items:baseline;gap:10px;padding:9px 24px;font-size:13px;color:var(--text-2);text-decoration:none;transition:color .15s,background .15s;border-left:2px solid transparent;cursor:pointer}
+nav a:hover{color:var(--accent);background:rgba(194,65,12,.04)}
+nav a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(194,65,12,.06);font-weight:500}
+nav a .n{font-family:var(--mono);font-size:10px;color:var(--text-3);min-width:16px}
+nav a.active .n{color:var(--accent-dim)}
+nav .foot{padding:24px;font-family:var(--mono);font-size:10px;color:var(--text-3);line-height:1.6;margin-top:auto;border-top:1px solid var(--border)}
+nav .foot a{color:var(--accent-dim);text-decoration:none;display:inline;padding:0;border:0;font-size:10px}
+
+/* main */
+main{overflow-y:auto;scroll-behavior:smooth}
+main::-webkit-scrollbar{width:8px}
+main::-webkit-scrollbar-track{background:transparent}
+main::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
+main::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+
+/* sections */
+section{padding:64px 64px 80px;border-bottom:1px solid var(--border);max-width:1100px}
+section:last-child{border-bottom:0}
+section .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dim);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+section .kicker .line{width:28px;height:1px;background:var(--accent);opacity:.5}
+section h1{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px;max-width:780px;color:var(--text)}
+section h1 em{font-style:italic;color:var(--accent);font-weight:400}
+section .lede{font-size:17px;line-height:1.65;color:var(--text-2);max-width:680px;margin-bottom:40px}
+section h2{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.01em;margin-bottom:14px;color:var(--text)}
+section h3{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:-.005em;margin-bottom:6px;color:var(--text)}
+
+/* title section */
+#s-title{padding-top:72px}
+#s-title .doc-meta{display:flex;gap:32px;margin-bottom:32px;font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.04em;flex-wrap:wrap}
+#s-title .doc-meta div{display:flex;flex-direction:column;gap:3px}
+#s-title .doc-meta div span:first-child{color:var(--text-2);text-transform:uppercase;font-size:9px;letter-spacing:.14em}
+#s-title h1{font-size:clamp(44px,6vw,72px);line-height:1.02;max-width:820px;color:var(--text)}
+#s-title .lede{font-size:19px;margin-bottom:48px}
+#s-title .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start;padding-top:32px;border-top:1px solid var(--border)}
+#s-title .big-num{font-family:var(--serif);font-size:clamp(80px,11vw,128px);font-weight:500;line-height:.9;letter-spacing:-.04em;color:var(--accent);margin-bottom:12px;background:linear-gradient(135deg,#c2410c,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#s-title .big-num small{font-size:.45em;vertical-align:super;color:var(--accent-dim);font-family:var(--sans);font-weight:600;letter-spacing:0;-webkit-text-fill-color:var(--accent-dim)}
+#s-title .num-cap{font-size:14px;color:var(--text-2);line-height:1.6;max-width:340px}
+#s-title .num-cap strong{color:var(--text);font-weight:500}
+
+/* stat row */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:40px}
+.stat{background:var(--surface);padding:20px 22px}
+.stat .v{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--text);margin-bottom:6px}
+.stat .k{font-size:11px;color:var(--text-3);line-height:1.4;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);font-weight:500}
+
+/* pipeline */
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:32px}
+.step{background:var(--surface);padding:24px 22px;cursor:pointer;transition:background .2s;position:relative;border-left:2px solid transparent}
+.step:hover{background:var(--surface-2)}
+.step.on{background:rgba(194,65,12,.04);border-left-color:var(--accent)}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--text-3);margin-bottom:14px;letter-spacing:.06em;font-weight:500}
+.step.on .n{color:var(--accent-dim)}
+.step .t{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.1;margin-bottom:4px;color:var(--text-2)}
+.step.on .t{color:var(--text)}
+.step .s{font-size:12px;color:var(--text-3);line-height:1.45}
+.step.on .s{color:var(--text-2)}
+
+.pipe-detail{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.pipe-detail .pd-left h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:10px;color:var(--text)}
+.pipe-detail .pd-left p{font-size:14px;line-height:1.7;color:var(--text-2)}
+.pipe-detail .pd-right .tag-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;font-weight:500}
+.pipe-detail .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pipe-detail .tags span{font-size:12px;padding:5px 11px;border-radius:6px;background:rgba(194,65,12,.06);color:var(--accent);border:1px solid rgba(194,65,12,.15);font-family:var(--sans);font-weight:500}
+
+/* applications */
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.app-card{background:var(--surface);padding:24px 26px;cursor:pointer;transition:background .2s;border-left:2px solid transparent}
+.app-card:hover{background:var(--surface-2)}
+.app-card.on{background:rgba(194,65,12,.04);border-left-color:var(--accent)}
+.app-card .ac-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.app-card .ac-head .icon{width:32px;height:32px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-light);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text-3);letter-spacing:.04em}
+.app-card.on .ac-head .icon{background:rgba(194,65,12,.08);border-color:rgba(194,65,12,.25);color:var(--accent)}
+.app-card .ac-head .arr{color:var(--text-3);font-size:14px;transition:transform .2s,color .2s}
+.app-card.on .ac-head .arr{color:var(--accent);transform:translateX(3px)}
+.app-card h3{font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.2;margin-bottom:6px;color:var(--text)}
+.app-card p{font-size:13px;line-height:1.55;color:var(--text-2)}
+
+/* approaches table */
+.approach{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.approach thead th{text-align:left;padding:14px 22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);background:var(--surface-2);border-bottom:1px solid var(--border);font-weight:500}
+.approach tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.approach tbody tr:last-child{border-bottom:0}
+.approach tbody tr:hover{background:rgba(194,65,12,.03)}
+.approach tbody tr.open{background:rgba(194,65,12,.04)}
+.approach td{padding:16px 22px;font-size:14px;color:var(--text-2);vertical-align:top;line-height:1.5}
+.approach td.method{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--text);width:26%}
+.approach td.best{width:30%}
+.approach td.example{color:var(--text-3);font-size:13px}
+.approach tr.open td.example{color:var(--accent)}
+.approach td.example .hint{font-style:italic;color:var(--text-3);font-size:12px}
+.approach td.example .real{display:none}
+.approach tr.open td.example .hint{display:none}
+.approach tr.open td.example .real{display:inline}
+
+/* security */
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.sec-col .sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-weight:500}
+.sec-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:.2s;opacity:.6}
+.sec-item:hover,.sec-item.on{opacity:1;border-color:rgba(194,65,12,.35);background:rgba(194,65,12,.04)}
+.sec-item b{display:block;font-family:var(--serif);font-size:16px;font-weight:500;color:var(--text);margin-bottom:3px}
+.sec-item span{font-size:12px;line-height:1.5;color:var(--text-2)}
+
+/* checklist */
+.checklist{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:32px}
+.check-item{background:var(--surface);padding:18px 22px;display:flex;align-items:flex-start;gap:16px;cursor:pointer;transition:background .2s;border-left:2px solid transparent}
+.check-item:hover{background:var(--surface-2)}
+.check-item.on{background:rgba(194,65,12,.04);border-left-color:var(--accent)}
+.check-box{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--text-3);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px;transition:.2s}
+.check-item.on .check-box{background:var(--accent);border-color:var(--accent)}
+.check-item .ct h3{font-family:var(--serif);font-size:16px;font-weight:500;margin-bottom:2px;color:var(--text)}
+.check-item .ct p{font-size:12px;line-height:1.5;color:var(--text-2)}
+
+.readiness{display:flex;align-items:center;gap:32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 28px}
+.ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--border-light);stroke-width:6}
+.ring-fill{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease,stroke .3s}
+.ring-label{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--text)}
+.readiness .rt h3{font-family:var(--serif);font-size:18px;font-weight:500;margin-bottom:4px;color:var(--text)}
+.readiness .rt p{font-size:13px;color:var(--text-2);line-height:1.5}
+
+/* future */
+.timeline-wrap{position:relative;margin-bottom:32px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;padding-top:12px}
+.timeline::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:var(--border-light)}
+.tl{position:relative;padding-right:24px;cursor:pointer}
+.tl:last-child{padding-right:0}
+.tl .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border-light);background:var(--bg);margin-bottom:18px;transition:.25s;position:relative;z-index:1}
+.tl.on .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px rgba(194,65,12,.12)}
+.tl .when{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--text-2);margin-bottom:4px;transition:.2s}
+.tl.on .when{color:var(--accent)}
+.tl .what{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.tl-detail{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 28px;font-size:15px;line-height:1.7;color:var(--text-2);min-height:80px}
+.tl-detail strong{color:var(--text);font-weight:500}
+
+/* footnote */
+.doc-foot{display:flex;justify-content:space-between;padding:24px 0 0;margin-top:40px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text-3);letter-spacing:.04em;flex-wrap:wrap;gap:12px}
+
+/* live ticker */
+.ticker{position:fixed;bottom:0;left:0;right:0;height:32px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:32px;font-family:var(--mono);font-size:10px;color:var(--text-3);z-index:100;overflow:hidden;letter-spacing:.04em}
+.ticker .t-label{color:var(--accent-dim);text-transform:uppercase;font-size:9px;letter-spacing:.14em;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.ticker .t-label .d{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+.ticker .t-track{display:flex;gap:32px;animation:scroll 40s linear infinite;white-space:nowrap}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker .t-track span b{color:var(--text-2);font-weight:500}
+
+/* responsive */
+@media(max-width:960px){
+  #wrap{grid-template-columns:1fr}
+  nav{display:none}
+  section{padding:48px 28px 64px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .pipeline{grid-template-columns:1fr 1fr}
+  .app-grid{grid-template-columns:1fr}
+  .sec-grid{grid-template-columns:1fr}
+  .pipe-detail{grid-template-columns:1fr}
+  #s-title .hero-grid{grid-template-columns:1fr}
+  header .meta{display:none}
+  .timeline{grid-template-columns:1fr;gap:16px}
+  .timeline::before{display:none}
+  .tl{padding-right:0}
+  .readiness{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<div id="stage">
 
-<section class="slide s1" aria-label="Title">
-  <div class="eyebrow">Transport technology briefing</div>
-  <h1 class="rise">AI in Transportation</h1>
-  <p class="rise d1">How machines learn to move people and goods safely and efficiently.</p>
-  <div class="ai rise d2" aria-hidden="true">AI</div>
-  <div class="foot">Use the arrow keys, swipe, or the buttons to move through the deck.</div>
-</section>
+<canvas id="bg"></canvas>
 
-<section class="slide cream s2" aria-label="Introduction">
-  <div class="eyebrow">Introduction</div>
-  <h2>Roads are where AI matters most</h2>
-  <div class="row">
-    <div class="hero" id="cnt">1.19M</div>
-    <div class="cap"><p class="big">people die on the world’s roads every year.</p>
-    <p class="ctx">Cameras, sensors, and models can warn, assist, and plan before a crash happens. That is the job of AI in transport.</p></div>
+<header>
+  <div class="brand"><span class="mark">AI</span> Transportation Briefing</div>
+  <div class="meta">
+    <span><span class="live"></span> Live</span>
+    <span id="clock">--:--:-- UTC</span>
+    <span>Rev 2.4</span>
   </div>
-  <div class="foot">Source: WHO, Global status report on road safety 2023.</div>
-</section>
+</header>
 
-<section class="slide s3" aria-label="Role of AI">
-  <div class="eyebrow">Role of AI</div>
-  <h2>AI closes the loop from sensing to acting</h2>
-  <div class="nodes" id="nodes"></div>
-  <div class="detail"><p id="rd"></p><div class="exrow" id="rx"></div></div>
-</section>
+<div id="wrap">
 
-<section class="slide s4" aria-label="Applications">
-  <div class="eyebrow">Applications</div>
-  <h2>Five places AI already works</h2>
-  <div class="split">
-    <div class="list" id="alist"></div>
-    <div class="info"><p id="ad"></p><div class="ex" id="ax"></div></div>
-  </div>
-</section>
+  <!-- LEFT INDEX -->
+  <nav>
+    <div class="label">Contents</div>
+    <a class="active" data-target="s-title"><span class="n">01</span> Overview</a>
+    <a data-target="s-pipeline"><span class="n">02</span> AI Pipeline</a>
+    <a data-target="s-applications"><span class="n">03</span> Applications</a>
+    <a data-target="s-approaches"><span class="n">04</span> Approaches</a>
+    <a data-target="s-security"><span class="n">05</span> Security &amp; Privacy</a>
+    <a data-target="s-checklist"><span class="n">06</span> Readiness</a>
+    <a data-target="s-future"><span class="n">07</span> Future Horizons</a>
+    <div class="label">Reference</div>
+    <div class="foot">
+      WHO Global status report on road safety, 2023.<br>
+      Interactive research briefing.<br><br>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a>
+    </div>
+  </nav>
 
-<section class="slide cream s5" aria-label="AI approaches">
-  <div class="eyebrow">AI approaches</div>
-  <h2>Each problem needs its own method</h2>
-  <div class="hdr"><span>Method</span><span>Best for</span><span>Transport example</span></div>
-  <div id="rows"></div>
-</section>
+  <!-- MAIN -->
+  <main id="main">
 
-<section class="slide s6" aria-label="Security and privacy">
-  <div class="half">
-    <div class="eyebrow">Security and privacy</div>
-    <h2>Threats</h2>
-    <div id="thr"></div>
-  </div>
-  <div class="half r2">
-    <div class="eyebrow sp">.</div>
-    <h2>Defenses</h2>
-    <div id="def"></div>
-  </div>
-</section>
+    <!-- 01 OVERVIEW -->
+    <section id="s-title">
+      <div class="kicker"><span class="line"></span>01 — Overview</div>
+      <div class="doc-meta">
+        <div><span>Document</span><span style="color:var(--text-2)">Research Briefing</span></div>
+        <div><span>Domain</span><span style="color:var(--text-2)">Transport Technology</span></div>
+        <div><span>Status</span><span style="color:var(--cyan)">Live document</span></div>
+        <div><span>Updated</span><span style="color:var(--text-2)">2024</span></div>
+      </div>
+      <h1>AI in Transportation</h1>
+      <p class="lede">How machines learn to move people and goods safely and efficiently. An explorable briefing on the methods, applications, and safeguards shaping the next decade of transport.</p>
 
-<section class="slide s7" aria-label="Best practices">
-  <div class="eyebrow">Best practices</div>
-  <h2>Six checks before AI carries passengers</h2>
-  <div class="split">
-    <div class="chk" id="chk"></div>
-    <div class="side"><div class="hero" id="sc">0/6</div><div class="cap" id="sx">Select each check once your team has reviewed it.</div></div>
-  </div>
-</section>
+      <div class="hero-grid">
+        <div>
+          <div class="big-num" id="heroNum">1.19<small>M</small></div>
+          <div class="num-cap"><strong>people die on the world's roads every year.</strong> Cameras, sensors, and models can warn, assist, and plan before a crash happens. That is the job of AI in transport.</div>
+        </div>
+        <div>
+          <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+            <div class="stat"><div class="v" data-count="87">0</div><div class="k">Cities · adaptive signals</div></div>
+            <div class="stat"><div class="v" data-count="42">0</div><div class="k">Autonomous pilots</div></div>
+            <div class="stat"><div class="v" data-count="96">0</div><div class="k">Predictive maint. %</div></div>
+            <div class="stat"><div class="v" data-count="31">0</div><div class="k">Logistics networks</div></div>
+          </div>
+        </div>
+      </div>
 
-<section class="slide field s8" aria-label="Future directions">
-  <div class="eyebrow">Future directions</div>
-  <div class="st"><span class="da">Start small.</span><br>Test in the open.<br>Scale what is safe.</div>
-  <div class="rail" id="rail"></div>
-  <p class="dt" id="fd"></p>
-</section>
+      <div class="doc-foot">
+        <span>Source: WHO, Global status report on road safety 2023.</span>
+        <span>01 / 07</span>
+      </div>
+    </section>
 
+    <!-- 02 PIPELINE -->
+    <section id="s-pipeline">
+      <div class="kicker"><span class="line"></span>02 — AI Pipeline</div>
+      <h2>AI closes the loop from sensing to acting</h2>
+      <p class="lede">Four stages, continuously running. Select any stage to see what happens inside it.</p>
+
+      <div class="pipeline" id="pipeline">
+        <div class="step on" data-step="0"><div class="n">01</div><div class="t">Sense</div><div class="s">Collect raw data from cameras, lidar, radar, GPS, and road sensors.</div></div>
+        <div class="step" data-step="1"><div class="n">02</div><div class="t">Predict</div><div class="s">Forecast traffic flow, arrival times, pedestrian paths, equipment failure.</div></div>
+        <div class="step" data-step="2"><div class="n">03</div><div class="t">Decide</div><div class="s">Choose the best action under limits of safety, cost, and time.</div></div>
+        <div class="step" data-step="3"><div class="n">04</div><div class="t">Act</div><div class="s">Reach the world: a vehicle brakes, a signal changes, a route updates.</div></div>
+      </div>
+
+      <div class="pipe-detail" id="pipeDetail">
+        <div class="pd-left">
+          <h3>Sense</h3>
+          <p>Cameras, lidar, radar, GPS, and road sensors collect raw data about vehicles, people, and conditions. This stage turns the physical world into a stream of structured information — the foundation for every downstream model.</p>
+        </div>
+        <div class="pd-right">
+          <div class="tag-label">Common techniques</div>
+          <div class="tags"><span>Object detection</span><span>Sensor fusion</span><span>Traffic counting</span></div>
+        </div>
+      </div>
+
+      <div class="doc-foot"><span>Stage loop latency target: &lt;100ms for safety-critical functions.</span><span>02 / 07</span></div>
+    </section>
+
+    <!-- 03 APPLICATIONS -->
+    <section id="s-applications">
+      <div class="kicker"><span class="line"></span>03 — Applications</div>
+      <h2>Five places AI already works</h2>
+      <p class="lede">Live deployments across the transport sector. Select a card to expand its detail.</p>
+
+      <div class="app-grid" id="appGrid"></div>
+
+      <div class="doc-foot"><span>Selected: <span id="appSelected" style="color:var(--text-2)">Autonomous vehicles</span></span><span>03 / 07</span></div>
+    </section>
+
+    <!-- 04 APPROACHES -->
+    <section id="s-approaches">
+      <div class="kicker"><span class="line"></span>04 — Approaches</div>
+      <h2>Each problem needs its own method</h2>
+      <p class="lede">Different transport problems call for different techniques. Click a row to reveal its example.</p>
+
+      <table class="approach">
+        <thead><tr><th>Method</th><th>Best for</th><th>Transport example</th></tr></thead>
+        <tbody id="approachBody"></tbody>
+      </table>
+
+      <div class="doc-foot"><span>Methods are not interchangeable; select per problem.</span><span>04 / 07</span></div>
+    </section>
+
+    <!-- 05 SECURITY -->
+    <section id="s-security">
+      <div class="kicker"><span class="line"></span>05 — Security &amp; Privacy</div>
+      <h2>Threats and matching defenses</h2>
+      <p class="lede">Every defense answers a specific threat. Hover or select a threat to highlight its paired defense.</p>
+
+      <div class="sec-grid">
+        <div class="sec-col">
+          <div class="sec-label">Threats</div>
+          <div id="threats"></div>
+        </div>
+        <div class="sec-col">
+          <div class="sec-label">Defenses</div>
+          <div id="defenses"></div>
+        </div>
+      </div>
+
+      <div class="doc-foot"><span>Security is layered: no single defense is sufficient.</span><span>05 / 07</span></div>
+    </section>
+
+    <!-- 06 CHECKLIST -->
+    <section id="s-checklist">
+      <div class="kicker"><span class="line"></span>06 — Readiness</div>
+      <h2>Six checks before AI carries passengers</h2>
+      <p class="lede">A review checklist. Tick items as your team completes them; the counter tracks readiness.</p>
+
+      <div class="checklist" id="checklist"></div>
+
+      <div class="readiness">
+        <div class="ring-wrap">
+          <svg width="80" height="80"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fill" id="ringFill" cx="40" cy="40" r="34" stroke-dasharray="214" stroke-dashoffset="214"/></svg>
+          <div class="ring-label" id="ringLabel">0/6</div>
+        </div>
+        <div class="rt">
+          <h3 id="readyTitle">Not yet ready</h3>
+          <p id="readyDesc">Complete the checklist to assess pilot readiness.</p>
+        </div>
+      </div>
+
+      <div class="doc-foot"><span>Readiness is a gate, not a finish line.</span><span>06 / 07</span></div>
+    </section>
+
+    <!-- 07 FUTURE -->
+    <section id="s-future">
+      <div class="kicker"><span class="line"></span>07 — Future Horizons</div>
+      <h2>Start small. Test in the open. Scale what is safe.</h2>
+      <p class="lede">Three horizons, each with a different risk profile. Select a horizon to see what comes next.</p>
+
+      <div class="timeline-wrap">
+        <div class="timeline" id="timeline">
+          <div class="tl on" data-tl="0"><div class="dot"></div><div class="when">Now</div><div class="what">Today</div></div>
+          <div class="tl" data-tl="1"><div class="dot"></div><div class="when">Next</div><div class="what">The next few years</div></div>
+          <div class="tl" data-tl="2"><div class="dot"></div><div class="when">Beyond</div><div class="what">Longer term</div></div>
+        </div>
+      </div>
+
+      <div class="tl-detail" id="tlDetail"><strong>Today.</strong> Driver assistance is standard in new cars, and adaptive signals and predictive maintenance run in many cities and fleets.</div>
+
+      <div class="doc-foot"><span>Horizons are illustrative; timelines vary by region and regulation.</span><span>07 / 07</span></div>
+    </section>
+
+  </main>
 </div>
 
-<div id="nt" aria-live="polite"></div>
-<div id="nav">
-  <button id="prev" aria-label="Previous slide">&#8592;</button>
-  <span id="ct"></span>
-  <button id="next" aria-label="Next slide">&#8594;</button>
-  <button id="nb" aria-label="Toggle speaker notes" style="font-size:13px">N</button>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-label"><span class="d"></span> Live feed</div>
+  <div class="t-track" id="tickerTrack"></div>
 </div>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const stage=$('#stage'),slides=$$('.slide');
-const NOTES=[
-"Open with the promise: AI is already moving people and goods. Press the arrow keys to move on.",
-"Start with the human cost. About 1.19 million road deaths a year is the strongest reason to take AI in transport seriously.",
-"Walk the loop: sense, predict, decide, act. Click each step to show what it does and an example.",
-"Pick two or three areas to dwell on. Click each one to show what is live today.",
-"Different problems need different methods. Click a row to reveal a transport example.",
-"Every defense answers a specific threat. Hover or click a pair to match them up.",
-"This is a review checklist. Tick items live in the room; the counter shows readiness.",
-"Close on the action: start small, test in the open, scale what is safe. Click the horizons to show what comes next."];
-let cur=0;
-function fit(){const p=innerWidth<innerHeight*.9,W=p?1080:1920,H=p?1920:1080,s=Math.min(innerWidth/W,innerHeight/H);
- document.body.classList.toggle('p',p);
- stage.style.cssText=`width:${W}px;height:${H}px;transform:scale(${s});left:${(innerWidth-W*s)/2}px;top:${(innerHeight-H*s)/2}px`}
-function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
- slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.inert=i!==cur});
- $('#ct').textContent=(cur+1)+' / '+slides.length;$('#prev').disabled=!cur;$('#next').disabled=cur===slides.length-1;
- $('#nt').textContent=NOTES[cur];history.replaceState(null,'','#'+(cur+1));
- if(cur===1)count()}
-function count(){const el=$('#cnt');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent='1.19M';return}
- const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=(1.19*e).toFixed(2)+'M';if(k<1)requestAnimationFrame(f)})(t0)}
-$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#nb').onclick=()=>$('#nt').classList.toggle('on');
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}
- if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='n'||e.key==='N')$('#nt').classList.toggle('on')});
-let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(cur+(d<0?1:-1))});
-addEventListener('resize',fit);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-/* 3 role */
-const ROLE=[["Sense","Cameras, lidar, radar, GPS, and road sensors collect raw data about vehicles, people, and conditions.",["Object detection","Sensor fusion","Traffic counting"]],
-["Predict","Models forecast what happens next: traffic flow, arrival times, pedestrian paths, equipment failure.",["Demand forecasting","Trajectory prediction","Delay prediction"]],
-["Decide","Systems choose the best action under limits of safety, cost, and time.",["Route planning","Signal timing","Fleet dispatch"]],
-["Act","Decisions reach the world: a vehicle brakes, a signal changes, a driver gets a new route.",["Vehicle control","Adaptive signals","Rider alerts"]]];
-const nodes=$('#nodes');
-ROLE.forEach((r,i)=>{if(i){const a=document.createElement('span');a.className='arr';a.textContent='\u2192';a.setAttribute('aria-hidden','true');nodes.append(a)}
- const b=document.createElement('button');b.className='node';b.innerHTML=`<span class="n">${i+1}</span><span class="l">${r[0]}</span>`;
- b.onclick=()=>{$$('.node').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#rd').textContent=r[1];$('#rx').innerHTML=r[2].map(x=>`<span>${x}</span>`).join('')};nodes.append(b)});
-$('.node').click();
+/* ---------- CANVAS: ROAD NETWORK (light theme, warm accents) ---------- */
+const canvas = $('#bg'), ctx = canvas.getContext('2d');
+let W, H, nodes = [], edges = [], pulses = [];
+let mouse = { x: -9999, y: -9999 };
 
-/* 4 applications */
-const APP=[["Autonomous vehicles","Self-driving systems perceive the road, plan a path, and control the vehicle. Most run in limited areas such as robotaxi zones, shuttles, and mines.",["Driver assistance: lane keeping, emergency braking","Robotaxis and shuttles","Autonomous trucks on fixed routes"]],
-["Traffic management","Adaptive signals and city dashboards use live data to cut waiting time and spot incidents fast.",["Adaptive traffic lights","Incident detection from video","Congestion analysis"]],
-["Predictive maintenance","Sensors on trains, planes, and buses flag parts likely to fail so repairs happen before breakdowns.",["Rail track and wheel monitoring","Aircraft engine health","Fleet servicing schedules"]],
-["Logistics and routing","Optimization models plan delivery routes, load packing, and warehouse flow.",["Last-mile route planning","Port and container scheduling","Arrival-time prediction"]],
-["Public transit","Operators forecast demand, adjust schedules, and give riders accurate arrival and crowding information.",["Ridership forecasting","Real-time arrival predictions","Accessible trip planning"]]];
-APP.forEach(a=>{const b=document.createElement('button');b.textContent=a[0];
- b.onclick=()=>{$$('#alist button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ad').textContent=a[1];$('#ax').innerHTML=a[2].map(x=>`<div>${x}</div>`).join('')};$('#alist').append(b)});
-$('#alist button').click();
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  buildNetwork();
+}
+function buildNetwork() {
+  nodes = []; edges = []; pulses = [];
+  const cols = Math.max(4, Math.floor(W / 180));
+  const rows = Math.max(3, Math.floor(H / 160));
+  const cw = W / cols, ch = H / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      nodes.push({
+        x: c * cw + cw * 0.5 + (Math.random() - 0.5) * cw * 0.4,
+        y: r * ch + ch * 0.5 + (Math.random() - 0.5) * ch * 0.4,
+        r: 1.2 + Math.random() * 1.4,
+        active: false
+      });
+    }
+  }
+  // connect nearby nodes
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+      if (d < Math.min(cw, ch) * 1.15) {
+        edges.push({ a: i, b: j, d });
+      }
+    }
+  }
+  // pulses travel along edges
+  for (let i = 0; i < Math.min(edges.length, 40); i++) {
+    pulses.push({
+      edge: edges[Math.floor(Math.random() * edges.length)],
+      t: Math.random(),
+      speed: 0.002 + Math.random() * 0.004
+    });
+  }
+}
 
-/* 5 approaches */
-const AI=[["Machine learning","Predicting from past data","Forecast bus ridership or spot rail parts about to fail."],
-["Computer vision","Recognizing what a camera sees","Detect pedestrians, read signs, and find lane markings."],
-["Reinforcement learning","Learning by trial and reward","Tune signal timing in simulation to cut waiting."],
-["Optimization","Finding the best plan","Plan delivery routes that meet every time window."],
-["Generative AI","Summarizing and answering","Summarize incident reports and answer rider questions."]];
-AI.forEach(a=>{const r=document.createElement('button');r.className='r';
- r.innerHTML=`<span class="m">${a[0]}</span><span class="b">${a[1]}</span><span class="x"><span class="h">Select to see an example</span><span class="t">${a[2]}</span></span>`;
- r.onclick=()=>r.classList.toggle('open');$('#rows').append(r)});
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  // very subtle light gradient overlay
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.3, 0, W * 0.5, H * 0.3, W * 0.75);
+  g.addColorStop(0, 'rgba(255,255,255,0.0)');
+  g.addColorStop(1, 'rgba(245,245,244,0.4)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
 
-/* 6 security */
-const PAIRS=[["Fooled cameras","Stickers or glare change what a model sees.","Adversarial testing","Test on tricked inputs and varied data."],
-["Poisoned data","Bad training data teaches wrong behavior.","Verified data pipelines","Sign datasets and watch for drift."],
-["Hacked vehicle networks","Remote access can reach vehicle controls.","Segmented networks","Authenticate access and ship secure updates."],
-["Fake GPS signals","Spoofed sensors send vehicles off course.","Sensor redundancy","Cross-check GPS, lidar, radar, and cameras."],
-["Location tracking","Trip histories reveal homes and habits.","Data minimization","Collect less, anonymize, set retention limits."]];
-function setPair(i){$$('.pr').forEach(p=>p.classList.toggle('on',+p.dataset.i===i))}
-PAIRS.forEach((p,i)=>[['#thr',0],['#def',2]].forEach(([id,o])=>{const b=document.createElement('button');b.className='pr';b.dataset.i=i;
- b.innerHTML=`<b>${p[o]}</b><span>${p[o+1]}</span>`;b.onclick=b.onmouseenter=b.onfocus=()=>setPair(i);$(id).append(b)}));
-setPair(0);
+  // edges
+  edges.forEach(e => {
+    const a = nodes[e.a], b = nodes[e.b];
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const md = Math.hypot(mx - mouse.x, my - mouse.y);
+    const near = md < 200;
+    ctx.beginPath();
+    ctx.strokeStyle = near ? 'rgba(194,65,12,0.16)' : 'rgba(214,211,209,0.6)';
+    ctx.lineWidth = near ? 1 : 0.6;
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  });
 
-/* 7 practices */
-const BP=[["Set safety goals first","Write measurable targets before choosing a model."],["Train on real conditions","Night, rain, rural roads, many regions and people."],
-["Test in stages","Simulation, closed track, then limited road trials."],["Keep a human in charge","Give operators a clear way to take over."],
-["Monitor after launch","Track drift and retrain when conditions change."],["Document everything","Record data, limits, and decisions; follow local safety and privacy law."]];
-BP.forEach(c=>{const b=document.createElement('button');b.className='crow';b.setAttribute('role','checkbox');b.setAttribute('aria-checked','false');
- b.innerHTML=`<span class="box"></span><span><b>${c[0]}</b><span>${c[1]}</span></span>`;
- b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-checked',on);b.querySelector('.box').textContent=on?'\u2713':'';
-  const n=$$('.crow.on').length;$('#sc').textContent=n+'/'+BP.length;$('#sx').textContent=n===BP.length?'Ready for a limited pilot.':n+' of '+BP.length+' reviewed.'};$('#chk').append(b)});
+  // nodes
+  nodes.forEach(n => {
+    const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+    const near = md < 160;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, near ? n.r + 1.2 : n.r, 0, Math.PI * 2);
+    ctx.fillStyle = near ? 'rgba(194,65,12,0.5)' : 'rgba(168,162,158,0.6)';
+    ctx.fill();
+  });
 
-/* 8 future */
-const FUT=[["Now","Today","Driver assistance is standard in new cars, and adaptive signals and predictive maintenance run in many cities and fleets."],
-["Next","The next few years","Highway trucking between hubs, vehicles that talk to roads and each other, and digital twins that test city changes first."],
-["Beyond","Longer term","Mixed fleets of autonomous and human-driven vehicles, and trips planned as one service across bus, rail, bike, and car."]];
-FUT.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<b>${f[0]}</b><span>${f[1]}</span>`;
- b.onclick=()=>{$$('#rail button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#fd').textContent=f[2]};$('#rail').append(b)});
-$('#rail button').click();
+  // pulses
+  pulses.forEach(p => {
+    p.t += p.speed;
+    if (p.t > 1) { p.t = 0; p.edge = edges[Math.floor(Math.random() * edges.length)]; }
+    const a = nodes[p.edge.a], b = nodes[p.edge.b];
+    const x = a.x + (b.x - a.x) * p.t;
+    const y = a.y + (b.y - a.y) * p.t;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(194,65,12,0.55)';
+    ctx.fill();
+    // faint trail
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(194,65,12,0.06)';
+    ctx.fill();
+  });
 
-fit();go((parseInt(location.hash.slice(1))||1)-1);
+  requestAnimationFrame(draw);
+}
+
+resize();
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+requestAnimationFrame(draw);
+
+/* ---------- CLOCK ---------- */
+function tick() {
+  const d = new Date();
+  $('#clock').textContent = d.toTimeString().slice(0, 8) + ' UTC';
+}
+setInterval(tick, 1000); tick();
+
+/* ---------- NAV SCROLL SYNC ---------- */
+const sections = $$('main section');
+const navLinks = $$('nav a[data-target]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+navLinks.forEach(l => {
+  l.onclick = () => {
+    const el = document.getElementById(l.dataset.target);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+});
+
+/* ---------- COUNTERS ---------- */
+let counted = false;
+const numObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !counted) {
+      counted = true;
+      $$('#s-title .stat .v').forEach(el => {
+        const target = +el.dataset.count;
+        const t0 = performance.now();
+        (function f(t) {
+          const k = Math.min(1, (t - t0) / 1100);
+          const e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * e);
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+numObs.observe($('#s-title'));
+
+/* ---------- PIPELINE ---------- */
+const PIPE = [
+  { t: 'Sense', d: 'Cameras, lidar, radar, GPS, and road sensors collect raw data about vehicles, people, and conditions. This stage turns the physical world into a stream of structured information — the foundation for every downstream model.', tags: ['Object detection', 'Sensor fusion', 'Traffic counting'] },
+  { t: 'Predict', d: 'Models forecast what happens next: traffic flow, arrival times, pedestrian paths, equipment failure. Prediction lets the system act before events unfold, not after.', tags: ['Demand forecasting', 'Trajectory prediction', 'Delay prediction'] },
+  { t: 'Decide', d: 'Systems choose the best action under limits of safety, cost, and time. Decision layers balance competing objectives and encode hard constraints.', tags: ['Route planning', 'Signal timing', 'Fleet dispatch'] },
+  { t: 'Act', d: 'Decisions reach the world: a vehicle brakes, a signal changes, a driver gets a new route. The loop closes when the action produces new observations.', tags: ['Vehicle control', 'Adaptive signals', 'Rider alerts'] }
+];
+$$('.step').forEach(step => {
+  step.onclick = () => {
+    $$('.step').forEach(s => s.classList.remove('on'));
+    step.classList.add('on');
+    const d = PIPE[+step.dataset.step];
+    $('#pipeDetail').innerHTML = `
+      <div class="pd-left"><h3>${d.t}</h3><p>${d.d}</p></div>
+      <div class="pd-right"><div class="tag-label">Common techniques</div><div class="tags">${d.tags.map(t => `<span>${t}</span>`).join('')}</div></div>`;
+  };
+});
+
+/* ---------- APPLICATIONS ---------- */
+const APPS = [
+  { name: 'Autonomous vehicles', desc: 'Self-driving systems perceive the road, plan a path, and control the vehicle. Most run in limited areas such as robotaxi zones, shuttles, and mines.', tags: ['Driver assistance', 'Robotaxis', 'Autonomous trucks'], icon: 'AV' },
+  { name: 'Traffic management', desc: 'Adaptive signals and city dashboards use live data to cut waiting time and spot incidents fast.', tags: ['Adaptive signals', 'Incident detection', 'Congestion analysis'], icon: 'TM' },
+  { name: 'Predictive maintenance', desc: 'Sensors on trains, planes, and buses flag parts likely to fail so repairs happen before breakdowns.', tags: ['Rail monitoring', 'Aircraft health', 'Fleet servicing'], icon: 'PM' },
+  { name: 'Logistics & routing', desc: 'Optimization models plan delivery routes, load packing, and warehouse flow.', tags: ['Last-mile routing', 'Port scheduling', 'Arrival prediction'], icon: 'LR' },
+  { name: 'Public transit', desc: 'Operators forecast demand, adjust schedules, and give riders accurate arrival and crowding information.', tags: ['Ridership forecasting', 'Real-time arrivals', 'Accessible planning'], icon: 'PT' }
+];
+const appGrid = $('#appGrid');
+APPS.forEach((a, i) => {
+  const el = document.createElement('div');
+  el.className = 'app-card' + (i === 0 ? ' on' : '');
+  el.innerHTML = `
+    <div class="ac-head"><span class="icon">${a.icon}</span><span class="arr">→</span></div>
+    <h3>${a.name}</h3>
+    <p>${a.desc}</p>`;
+  el.onclick = () => {
+    $$('.app-card').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    $('#appSelected').textContent = a.name;
+  };
+  appGrid.append(el);
+});
+
+/* ---------- APPROACHES ---------- */
+const APPROACHES = [
+  ['Machine learning', 'Predicting from past data', 'Forecast bus ridership or spot rail parts about to fail.'],
+  ['Computer vision', 'Recognizing what a camera sees', 'Detect pedestrians, read signs, and find lane markings.'],
+  ['Reinforcement learning', 'Learning by trial and reward', 'Tune signal timing in simulation to cut waiting.'],
+  ['Optimization', 'Finding the best plan', 'Plan delivery routes that meet every time window.'],
+  ['Generative AI', 'Summarizing and answering', 'Summarize incident reports and answer rider questions.']
+];
+const tbody = $('#approachBody');
+APPROACHES.forEach(a => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="method">${a[0]}</td><td class="best">${a[1]}</td><td class="example"><span class="hint">Click to reveal</span><span class="real">${a[2]}</span></td>`;
+  tr.onclick = () => tr.classList.toggle('open');
+  tbody.append(tr);
+});
+
+/* ---------- SECURITY ---------- */
+const PAIRS = [
+  ['Fooled cameras', 'Stickers or glare change what a model sees.', 'Adversarial testing', 'Test on tricked inputs and varied data.'],
+  ['Poisoned data', 'Bad training data teaches wrong behavior.', 'Verified pipelines', 'Sign datasets and watch for drift.'],
+  ['Hacked networks', 'Remote access can reach vehicle controls.', 'Segmented networks', 'Authenticate access and ship secure updates.'],
+  ['Fake GPS signals', 'Spoofed sensors send vehicles off course.', 'Sensor redundancy', 'Cross-check GPS, lidar, radar, and cameras.'],
+  ['Location tracking', 'Trip histories reveal homes and habits.', 'Data minimization', 'Collect less, anonymize, set retention limits.']
+];
+const threatsEl = $('#threats'), defensesEl = $('#defenses');
+PAIRS.forEach((p, i) => {
+  const t = document.createElement('div');
+  t.className = 'sec-item'; t.dataset.i = i;
+  t.innerHTML = `<b>${p[0]}</b><span>${p[1]}</span>`;
+  t.onmouseenter = t.onclick = () => highlight(i);
+  threatsEl.append(t);
+
+  const d = document.createElement('div');
+  d.className = 'sec-item'; d.dataset.i = i;
+  d.innerHTML = `<b>${p[2]}</b><span>${p[3]}</span>`;
+  d.onmouseenter = d.onclick = () => highlight(i);
+  defensesEl.append(d);
+});
+function highlight(i) {
+  $$('.sec-item').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+}
+highlight(0);
+
+/* ---------- CHECKLIST ---------- */
+const CHECKS = [
+  ['Set safety goals first', 'Write measurable targets before choosing a model.'],
+  ['Train on real conditions', 'Night, rain, rural roads, many regions and people.'],
+  ['Test in stages', 'Simulation, closed track, then limited road trials.'],
+  ['Keep a human in charge', 'Give operators a clear way to take over.'],
+  ['Monitor after launch', 'Track drift and retrain when conditions change.'],
+  ['Document everything', 'Record data, limits, and decisions; follow local safety and privacy law.']
+];
+const clEl = $('#checklist');
+CHECKS.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'check-item';
+  el.innerHTML = `<div class="check-box"></div><div class="ct"><h3>${c[0]}</h3><p>${c[1]}</p></div>`;
+  el.onclick = () => {
+    el.classList.toggle('on');
+    el.querySelector('.check-box').textContent = el.classList.contains('on') ? '✓' : '';
+    updateReadiness();
+  };
+  clEl.append(el);
+});
+function updateReadiness() {
+  const n = $$('.check-item.on').length, total = CHECKS.length;
+  $('#ringLabel').textContent = n + '/' + total;
+  const circ = 2 * Math.PI * 34;
+  $('#ringFill').style.strokeDashoffset = circ - (n / total) * circ;
+  if (n === total) {
+    $('#readyTitle').textContent = 'Ready for a limited pilot';
+    $('#readyDesc').textContent = 'All checks complete. Proceed to staged testing.';
+    $('#ringFill').style.stroke = 'var(--cyan)';
+  } else if (n >= 4) {
+    $('#readyTitle').textContent = 'Almost there';
+    $('#readyDesc').textContent = (total - n) + ' more checks needed before pilot.';
+    $('#ringFill').style.stroke = 'var(--accent)';
+  } else {
+    $('#readyTitle').textContent = 'Not yet ready';
+    $('#readyDesc').textContent = 'Complete the checklist to assess pilot readiness.';
+    $('#ringFill').style.stroke = 'var(--accent)';
+  }
+}
+updateReadiness();
+
+/* ---------- FUTURE ---------- */
+const FUTURE = [
+  '<strong>Today.</strong> Driver assistance is standard in new cars, and adaptive signals and predictive maintenance run in many cities and fleets.',
+  '<strong>The next few years.</strong> Highway trucking between hubs, vehicles that talk to roads and each other, and digital twins that test city changes first.',
+  '<strong>Longer term.</strong> Mixed fleets of autonomous and human-driven vehicles, and trips planned as one service across bus, rail, bike, and car.'
+];
+$$('.tl').forEach((el, i) => {
+  el.onclick = () => {
+    $$('.tl').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    $('#tlDetail').innerHTML = FUTURE[i];
+  };
+});
+
+/* ---------- TICKER ---------- */
+const TICKER = [
+  ['Signal A4', 'adapted · −12s wait'],
+  ['Fleet 7', 'maintenance predicted in 3 days'],
+  ['Shuttle 12', 'completed autonomous loop'],
+  ['Camera 88', 'anomaly flagged · resolved'],
+  ['Route R9', 're-optimized · −8% delay'],
+  ['Sensor L3', 'calibration drift detected'],
+  ['Fleet 2', 'battery health 94%'],
+  ['Signal B7', 'pedestrian phase extended'],
+  ['Camera 41', 'object detection verified'],
+  ['Route R4', 'demand spike forecast']
+];
+const track = $('#tickerTrack');
+function tickerHTML() {
+  return TICKER.map(t => `<span><b>${t[0]}</b> — ${t[1]}</span>`).join('');
+}
+track.innerHTML = tickerHTML() + tickerHTML();
+
+/* ---------- SMOOTH KEYBOARD NAV ---------- */
+addEventListener('keydown', e => {
+  const idx = sections.findIndex(s => {
+    const r = s.getBoundingClientRect();
+    return r.top >= -50 && r.top < innerHeight * 0.5;
+  });
+  if (e.key === 'ArrowDown' || e.key === 'j') {
+    e.preventDefault();
+    const next = sections[Math.min(sections.length - 1, idx + 1)];
+    if (next) next.scrollIntoView({ behavior: 'smooth' });
+  }
+  if (e.key === 'ArrowUp' || e.key === 'k') {
+    e.preventDefault();
+    const prev = sections[Math.max(0, idx - 1)];
+    if (prev) prev.scrollIntoView({ behavior: 'smooth' });
+  }
+});
 </script>
 </body>
 </html>
