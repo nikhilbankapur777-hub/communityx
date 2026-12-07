@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI in Transportation</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070707;--panel:#121212;--line:#2c2c2c;--txt:#ececec;--mut:#9a9a9a;--hi:#f5f5f5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:400 1rem/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--hi);z-index:50}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(14,14,14,.85);backdrop-filter:blur(12px);border:1px solid var(--line);max-width:94vw;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;font-size:.85rem;padding:6px 14px;border-radius:99px;white-space:nowrap;transition:.2s}
+nav a:hover,nav a:focus-visible{color:#fff;background:#262626;outline:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.2rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:62%;height:56px;background:repeating-linear-gradient(90deg,#d9d9d9 0 36px,transparent 36px 72px);background-size:72px 3px;background-repeat:repeat-x;background-position:0 50%;opacity:.35;animation:road 2.4s linear infinite}
+@keyframes road{to{background-position:-72px 50%}}
+.hero h1{font-size:clamp(3rem,11vw,8rem);font-weight:800;line-height:.98;letter-spacing:-.03em;color:#fff;position:relative}
+.hero h1 span{background:linear-gradient(100deg,#fff,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:1.2rem;color:var(--mut);max-width:52ch;position:relative}
+.go{margin-top:2rem;position:relative;color:#070707;background:#fff;text-decoration:none;font:600 .95rem Sora,sans-serif;padding:12px 26px;border-radius:99px;transition:.2s}
+.go:hover{transform:translateY(-3px)}
+main{max-width:1050px;margin:0 auto;padding:0 1.2rem}
+section{padding:5rem 0 1rem}
+.tag{display:inline-block;font-size:.85rem;color:#070707;background:#d9d9d9;border-radius:99px;padding:3px 12px;margin-bottom:.8rem}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:.6rem}
+.sub{color:var(--mut);max-width:60ch;margin-bottom:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.3rem 1.4rem;cursor:pointer;transition:.25s;text-align:left;color:inherit;font:inherit}
+.card:hover{transform:translateY(-4px);border-color:#777}
+.card:focus-visible{outline:2px solid #fff}
+.card h3{font-size:1.1rem;display:flex;justify-content:space-between;gap:10px}
+.card h3::after{content:"+";color:var(--mut);transition:transform .25s}
+.card.open h3::after{transform:rotate(45deg)}
+.card p{color:var(--mut);font-size:.95rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s,margin .35s}
+.card.open p{max-height:200px;opacity:1;margin-top:.6rem}
+.card.open{border-color:#bbb}
+.show{opacity:0;transform:translateY(24px);transition:.7s}
+.show.in{opacity:1;transform:none}
+.end{margin-top:2.5rem;padding:1.6rem;border:1px dashed #444;border-radius:20px;color:var(--txt)}
+footer{margin-top:5rem;padding:2rem 1rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;color:#777;font-size:.9rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.show{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Sections"><a href="#top">Intro</a><a href="#traffic">Traffic</a><a href="#ride">Ride sharing</a><a href="#safety">Safety</a><a href="#challenges">Challenges</a></nav>
+
+<header class="hero" id="top">
+  <h1>AI in <span>Transportation</span></h1>
+  <p>From traffic signals to self-driving cars, AI is making the way we move faster, safer and smarter. Module 5: Applications of AI.</p>
+  <a class="go" href="#traffic">Start the ride</a>
+</header>
+
+<main>
+<section id="traffic" class="show">
+  <span class="tag">Member 2</span>
+  <h2>Traffic management</h2>
+  <p class="sub">AI uses real-time and past traffic data to keep cities moving. Tap a card to read more.</p>
+  <div class="grid" data-items='[["AI-powered traffic control","AI optimizes traffic signals based on real-time traffic data, reducing congestion and improving traffic flow."],["Predictive analytics","AI analyzes historical traffic patterns to predict traffic jams and road blockages, and to plan efficient routes in advance."],["Smart traffic cameras","AI-driven cameras monitor traffic and detect accidents or violations, such as speeding and illegal parking, improving enforcement."]]'></div>
+</section>
+
+<section id="ride" class="show">
+  <span class="tag">Member 3</span>
+  <h2>Ride sharing and mobility services</h2>
+  <p class="sub">Apps like Uber and Lyft run on AI decisions made every second.</p>
+  <div class="grid" data-items='[["Dynamic routing","AI algorithms optimize routes in real time, considering traffic conditions, weather and rider preferences, for faster and more efficient rides."],["Demand forecasting","AI predicts peak hours and high-demand areas, so services like Uber and Lyft can allocate vehicles and adjust pricing dynamically."],["Autonomous vehicles","AI enables self-driving cars and autonomous ride-sharing fleets, reducing the need for human drivers and improving convenience."]]'></div>
+</section>
+
+<section id="safety" class="show">
+  <span class="tag">Member 4</span>
+  <h2>Safety and security</h2>
+  <p class="sub">AI watches the road and the vehicle so problems are caught early.</p>
+  <div class="grid" data-items='[["Collision detection","AI sensors and cameras in vehicles detect obstacles and potential collisions, giving automated braking or alerting drivers."],["Driver monitoring","AI monitors driver behavior, such as drowsiness and distraction, and can alert or intervene to prevent accidents."],["Predictive maintenance","AI tracks vehicle health and predicts when maintenance is needed, preventing breakdowns and improving safety."]]'></div>
+</section>
+
+<section id="challenges" class="show">
+  <span class="tag">Member 5</span>
+  <h2>Challenges</h2>
+  <p class="sub">The technology is powerful, but it comes with real problems.</p>
+  <div class="grid" data-items='[["Data privacy and security","AI systems collect vast amounts of personal and location data, raising privacy concerns and the need for robust security."],["Infrastructure limitations","Fitting AI into existing transport systems is hard because of legacy systems and high implementation costs."],["Ethical and legal issues","Autonomous vehicles and AI ride-sharing raise questions of liability and accountability when accidents happen."],["Bias in AI algorithms","AI may develop bias in route selection, pricing or driver recommendations, affecting some groups unfairly."]]'></div>
+  <div class="end"><b>In short:</b> AI helps manage traffic, power ride sharing and keep vehicles and passengers safe. With care for privacy, fairness and responsibility, it will keep shaping how we travel. Thank you.</div>
+</section>
+</main>
+<footer>AI in Transportation · Module 5</footer>
+
+<script>
+document.querySelectorAll('.grid').forEach(g=>{
+  JSON.parse(g.dataset.items).forEach(([t,d])=>{
+    const c=document.createElement('button');c.className='card';c.innerHTML='<h3>'+t+'</h3><p>'+d+'</p>';
+    c.onclick=()=>c.classList.toggle('open');g.append(c)});
+  g.firstChild.classList.add('open')});
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.show').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
