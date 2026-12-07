@@ -1,0 +1,17 @@
+/* All seven slide palettes as classes for project/deck.css (Slides artifact).
+   Put one class on each <section>; the section then reads var(--bg), var(--fg), var(--accent), var(--accent-dark), var(--muted), var(--paper), var(--base).
+   Contrast notes are in extraordinary-slides/references/palettes.md. On light backgrounds use --accent-dark for small text. */
+
+/* dark-first sets */
+.pal-midnight  { --base:#0B1020; --paper:#F4F1EA; --accent:#F5A524; --accent-dark:#8F5200; --muted:#B9C0D4; --bg:var(--base); --fg:var(--paper); }
+.pal-evergreen { --base:#0E2A25; --paper:#F3ECDD; --accent:#FF7A59; --accent-dark:#B8431F; --muted:#A9BDB6; --bg:var(--base); --fg:var(--paper); }
+.pal-ink       { --base:#111214; --paper:#F6F4EF; --accent:#FF4A3D; --accent-dark:#B3201C; --muted:#A3A6AD; --bg:var(--base); --fg:var(--paper); }
+.pal-forest    { --base:#10211B; --paper:#F5F2EB; --accent:#E06D53; --accent-dark:#8C3623; --muted:#B5C7C0; --bg:var(--base); --fg:var(--paper); }
+.pal-obsidian  { --base:#0D1518; --paper:#F2F6F5; --accent:#10B981; --accent-dark:#065F46; --muted:#9FB3BA; --bg:var(--base); --fg:var(--paper); }
+.pal-plum      { --base:#1B1124; --paper:#F7F3EE; --accent:#E8998D; --accent-dark:#8A4236; --muted:#C5B9CE; --bg:var(--base); --fg:var(--paper); }
+
+/* light-first set */
+.pal-daylight  { --base:#14213D; --paper:#F6F4EE; --accent:#2458D3; --accent-dark:#2458D3; --muted:#586177; --field:#CFE4FF; --mint:#7FE0C0; --bg:var(--paper); --fg:var(--base); }
+
+/* light variant of any dark-first set: add .on-paper to the same section */
+.on-paper { --bg:var(--paper); --fg:var(--base); }

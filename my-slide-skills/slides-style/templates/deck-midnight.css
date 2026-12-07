@@ -1,0 +1,63 @@
+/* Midnight and Amber starter for project/deck.css (Slides artifact). Palette: extraordinary-slides/references/palettes.md, set 1.
+   Fonts in deck.json faces: Space Grotesk 400..700, Inter 400;600. */
+:root {
+  --base: #0B1020;
+  --raised: #151C33;
+  --hair: #27304F;
+  --paper: #F4F1EA;
+  --paper-raised: #FBF9F4;
+  --rule: #E6DFCB;
+  --amber: #F5A524;
+  --amber-dark: #8F5200;
+  --body-dark: #C8C7C3;
+  --muted: #B9C0D4;
+  --caption: #8791AD;
+  --grey-a: #6B769B;
+  --grey-b: #A8B0CC;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  background: var(--base);
+  color: var(--paper);
+  padding: 128px 128px 160px;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; margin: 0; letter-spacing: -0.02em; }
+h1 { font-size: 160px; line-height: 1.0; font-weight: 700; }
+h2 { font-size: 80px; line-height: 1.05; font-weight: 700; }
+h3 { font-size: 44px; line-height: 1.15; font-weight: 600; }
+p { margin: 0; }
+
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); margin-bottom: 32px; }
+.body { font-size: 36px; line-height: 1.4; color: var(--body-dark); }
+.muted { font-size: 32px; line-height: 1.4; color: var(--muted); }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1200px; font-size: 24px; color: var(--caption); }
+.hero-num { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 400px; line-height: 0.9; color: var(--amber); }
+
+/* cream data slide */
+.cream { background: var(--paper); color: var(--base); }
+.cream .eyebrow { color: var(--amber-dark); }
+.cream .body { color: #4A5270; }
+.cream .foot { color: #4A5270; }
+
+/* the one full-color statement slide and the action close */
+.field { background: var(--amber); color: var(--base); justify-content: center; }
+.field .eyebrow { color: var(--base); }
+.field .dark-amber { color: var(--amber-dark); }
+
+/* typographic rows */
+.rows { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+.rowline { display: flex; align-items: baseline; gap: 48px; padding: 24px 0; border-top: 2px solid var(--hair); }
+.rowline .label { width: 360px; font-size: 28px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); }
+.rowline .value { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 112px; line-height: 1; color: var(--paper); }
+.rowline .note { font-size: 32px; color: var(--muted); }
+
+/* arrival motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 600ms ease-out both; }
+.d1 { animation-delay: 150ms; } .d2 { animation-delay: 300ms; } .d3 { animation-delay: 450ms; }

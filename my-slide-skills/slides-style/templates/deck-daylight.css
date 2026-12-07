@@ -1,0 +1,84 @@
+/* Daylight starter for project/deck.css (Slides artifact). Palette: extraordinary-slides/references/palettes.md, set 4.
+   Fonts in deck.json faces: Space Grotesk 400..700, Inter 400;600, JetBrains Mono 400;600. */
+:root {
+  --ink: #14213D;
+  --paper: #F6F4EE;
+  --field: #CFE4FF;
+  --accent: #2458D3;
+  --mint: #7FE0C0;
+  --mint-dark: #0B7A5E;
+  --caution: #B45309;
+  --body: #4B5568;
+  --muted: #586177;
+  --surface: #FFFFFF;
+  --line: #DCE1EA;
+  --glow-blue: #9CC2FF;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 128px 128px 160px;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; margin: 0; }
+h1 { font-size: 128px; line-height: 1.03; font-weight: 700; }
+h2 { font-size: 72px; line-height: 1.1; font-weight: 700; }
+h3 { font-size: 44px; line-height: 1.15; font-weight: 600; }
+p { margin: 0; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; letter-spacing: 4px; color: var(--accent); margin-bottom: 32px; }
+.lead { font-size: 34px; line-height: 1.4; color: var(--body); margin-top: 28px; }
+.body { font-size: 32px; line-height: 1.4; color: var(--body); }
+.num { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; color: var(--mint-dark); }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 900px; font-size: 24px; color: var(--muted); }
+.note { font-size: 24px; color: var(--muted); margin-top: 28px; }
+
+/* cover and closing (the one gradient) */
+.hero { background: linear-gradient(135deg, #F6F4EE 0%, #D9E9FF 100%); justify-content: center; }
+.sub { font-size: 38px; line-height: 1.4; color: var(--body); margin-top: 40px; }
+.term { position: absolute; left: 1120px; top: 300px; width: 672px; box-sizing: border-box; background: var(--ink); border-radius: 28px; padding: 40px; box-shadow: 0 24px 48px rgba(20, 33, 61, 0.25); display: flex; flex-direction: column; gap: 18px; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.4; }
+.t-dim { color: #9AA4BD; } .t-in { color: var(--paper); } .t-ok { color: #5BE6B8; }
+.chips { display: flex; gap: 20px; margin-top: 56px; }
+.chip { font-size: 32px; font-weight: 600; padding: 18px 36px; border-radius: 80px; border: 2px solid var(--accent); color: var(--ink); white-space: nowrap; }
+.chip-fill { background: var(--accent); color: var(--paper); }
+
+/* the one card row per deck */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 56px; }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 28px rgba(20, 33, 61, 0.08); }
+
+/* table: leave a full row of slack under it before any note */
+.tbl { font-size: 28px; color: var(--ink); margin-top: 48px; }
+
+/* process flow */
+.flow { display: flex; align-items: center; gap: 20px; margin-top: 80px; }
+.pill { font-size: 36px; font-weight: 600; padding: 28px 36px; border-radius: 80px; background: var(--surface); border: 2px solid var(--line); color: var(--ink); white-space: nowrap; }
+.pill-a { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.pill-b { background: var(--mint); border-color: var(--mint); color: var(--ink); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+
+/* lists */
+.list { font-size: 32px; line-height: 1.4; color: var(--ink); margin: 12px 0 0; padding-left: 36px; }
+.list li { margin-top: 14px; }
+.h-good { color: var(--mint-dark); }
+.h-care { color: var(--caution); }
+
+/* screenshot + takeaway */
+.row { display: flex; align-items: center; gap: 80px; }
+.col { display: flex; flex-direction: column; justify-content: center; }
+.shot { background: #000000; border: 2px solid var(--line); border-radius: 28px; box-shadow: 0 16px 40px rgba(20, 33, 61, 0.18); }
+
+/* full color statement */
+.accent { background: var(--field); justify-content: center; }
+.accent .lead { color: #2B3A5E; margin-top: 48px; }
+
+/* arrival motion: whole slide visible within a second */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 600ms ease-out both; }
+.d1 { animation-delay: 150ms; } .d2 { animation-delay: 300ms; } .d3 { animation-delay: 450ms; }
